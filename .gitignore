@@ -2,6 +2,7 @@
 # Edit at https://www.toptal.com/developers/gitignore?templates=aspnetcore,rider,jetbrains
 
 build/
+*.sln
 
 ### ASPNETCore ###
 ## Ignore Visual Studio temporary files, build results, and
