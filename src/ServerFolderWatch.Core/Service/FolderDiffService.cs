@@ -52,7 +52,7 @@ public class FolderDiffService(
                 var currentEntry = currentEntries.First(x => x.Equals(entry)) as File;
                 currentEntry!.Version = previousEntry!.Version;
 
-                if (FileHasChanged(currentEntry.Name, folderPath, oldSnapshot.LastAnalyzed))
+                if (FileHasChanged(currentEntry, folderPath))
                 {
                     operation = DiffOperation.Modified;
                     changes.ModifiedEntries.Add(currentEntry);
@@ -76,12 +76,15 @@ public class FolderDiffService(
         return diff;
     }
     
-    public bool FileHasChanged(string fileName, string folderPath, DateTime? lastAnalyzed)
+    public bool FileHasChanged(File file, string folderPath)
     {
-        var fullPath = fileSystem.Path.Combine(browseService.GetFileSystemPath(folderPath), fileName);
-        var modified = fileSystem.File.GetLastWriteTime(fullPath);
+        var fullPath = fileSystem.Path.Combine(browseService.GetFileSystemPath(folderPath), file.Name);
+        
+        if (file.LastSnapshotTime == DateTime.MinValue)
+            file.LastSnapshotTime = DateTime.Now;
 
+        var modified = fileSystem.File.GetLastWriteTime(fullPath);
+        return modified > file.LastSnapshotTime;
         // TODO other ways to detect changes? (size, MD5, etc.)
-        return modified > lastAnalyzed;
     }
 }

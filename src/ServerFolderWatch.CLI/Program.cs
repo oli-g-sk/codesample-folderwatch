@@ -37,8 +37,6 @@ class Program
         
         PrintSingleLine("Folder" , fullPath);
         var oldSnapshot = FolderSnapshotService.LoadPersistedSnapshot(path);
-        var lastAnalyzed = oldSnapshot?.LastAnalyzed.ToString() ?? "NEVER";
-        PrintSingleLine("Last snapshot", lastAnalyzed);
 
         if (wasMonitored)
         {
@@ -58,12 +56,6 @@ class Program
                 
         if (args.Length > 0 && !string.IsNullOrWhiteSpace(args[0]))
         {
-            if (args[0] == "commit")
-            {
-                var snapshot = FolderSnapshotService.TakeSnapshot(fullPath, false).Result;
-                PrintSingleLine("Saved snapshot at: ", snapshot.LastAnalyzed!.ToString()!);
-            }
-
             if (args[0] == "commitr")
             {
                 Console.WriteLine($"Saving changes recursively...");

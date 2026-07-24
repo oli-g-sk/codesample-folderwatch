@@ -37,7 +37,6 @@ public class DiffController(IBrowseService browseService,
         return Ok(new DiffResponseDto()
         {
             Path = path,
-            LastAnalyzed = previousSnapshot?.LastAnalyzed,
             Changes = diff.Select(kvp => kvp.Adapt<FileSystemEntryDiffDto>())
                 .OrderBy(x => x.Name)
                 .ToList()

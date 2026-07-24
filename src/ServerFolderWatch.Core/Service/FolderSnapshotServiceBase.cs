@@ -48,18 +48,13 @@ public abstract class FolderSnapshotServiceBase(
         }
 
         var currentContents = GetCurrentContents(folderPath);
-        
-        var lastAnalyzed = wasAlreadyMonitored
-            ? LoadPersistedSnapshot(folderPath)?.LastAnalyzed
-            : null;
 
         foreach (var file in currentContents.VersionedFiles)
         {
-            if (folderDiffService.FileHasChanged(file.Name, folderPath, lastAnalyzed))
+            if (folderDiffService.FileHasChanged(file, folderPath))
                 file.Version++;
         }
         
-        currentContents.LastAnalyzed = DateTime.Now;
         await PersistSnapshot(folderPath, currentContents);
         
         logger.LogInformation(
